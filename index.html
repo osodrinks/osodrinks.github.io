@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="OSO DRINKS - Tragos y combos de bebidas. Consultá nuestra carta y hacé tu pedido por WhatsApp.">
+  <title>OSO DRINKS | Tragos & Combos</title>
+  <style>
+    :root { --bg:#101010; --panel:#1b1b1b; --orange:#ff6817; --cream:#f5eee7; --muted:#b8b1aa; }
+    * { box-sizing:border-box }
+    body { margin:0; background:var(--bg); color:var(--cream); font-family:Arial,Helvetica,sans-serif; }
+    .wrap { width:min(100% - 32px, 760px); margin:auto; }
+    header { padding:34px 0 24px; text-align:center; }
+    .logo { width:min(100%, 520px); max-height:230px; object-fit:contain; display:block; margin:0 auto 18px; }
+    .eyebrow { color:var(--orange); letter-spacing:.22em; font-size:12px; font-weight:700; }
+    h1 { margin:8px 0; font-size:clamp(30px,8vw,48px); letter-spacing:.04em; }
+    .sub { color:var(--muted); line-height:1.5; margin:0 auto; max-width:460px; }
+    .cta { display:inline-block; margin-top:22px; background:var(--orange); color:#111; text-decoration:none; font-weight:800; padding:15px 22px; border-radius:999px; }
+    main { padding:12px 0 44px; }
+    .intro { text-align:center; margin:20px 0 22px; }
+    .intro h2 { margin:0 0 8px; font-size:24px; }
+    .intro p { color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .item { background:var(--panel); border:1px solid #333; border-radius:16px; padding:20px 16px; min-height:132px; }
+    .item .num { color:var(--orange); font-size:12px; font-weight:800; letter-spacing:.12em; }
+    .item h3 { margin:10px 0 7px; font-size:18px; }
+    .item p { color:var(--muted); font-size:13px; line-height:1.45; margin:0; }
+    .note { color:var(--muted); text-align:center; font-size:13px; margin:22px 8px 0; line-height:1.5; }
+    footer { border-top:1px solid #292929; padding:22px 0 32px; text-align:center; color:var(--muted); font-size:12px; }
+    footer strong { color:var(--orange); }
+    @media (max-width:420px) { .grid { grid-template-columns:1fr; } .item { min-height:unset; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <img class="logo" src="logo.jpg" alt="Logo OSO DRINKS">
+    <div class="eyebrow">TRAGOS &amp; COMBOS DE BEBIDAS</div>
+    <h1>OSO DRINKS</h1>
+    <p class="sub">Elegí tu próximo trago. Consultanos por sabores, disponibilidad y precios.</p>
+    <a class="cta" href="https://wa.me/5491165926540?text=Hola%21%20Quiero%20consultar%20por%20el%20men%C3%BA%20de%20OSO%20DRINKS." target="_blank" rel="noopener">PEDIR POR WHATSAPP</a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h2>NUESTRA CARTA</h2>
+      <p>Conocé nuestras categorías</p>
+    </section>
+    <section class="grid" aria-label="Categorías del menú">
+      <article class="item"><div class="num">01 / CLÁSICOS Y FRUTALES</div><h3>Caipis</h3><p>Consultá los sabores disponibles.</p></article>
+      <article class="item"><div class="num">02 / FROZEN</div><h3>Daiquiris</h3><p>Consultá los sabores disponibles.</p></article>
+      <article class="item"><div class="num">03 / ESPECIALES</div><h3>Tragos especiales</h3><p>Opciones para disfrutar algo distinto.</p></article>
+      <article class="item"><div class="num">04 / PARA COMPARTIR</div><h3>Combos de bebidas</h3><p>Consultá las promociones y combos.</p></article>
+    </section>
+    <p class="note">¿No encontrás lo que buscás? Escribinos y te contamos qué tenemos disponible.</p>
+    <div style="text-align:center"><a class="cta" href="https://wa.me/5491165926540?text=Hola%21%20Quiero%20hacer%20un%20pedido%20en%20OSO%20DRINKS." target="_blank" rel="noopener">HACER MI PEDIDO</a></div>
+  </main>
+  <footer><div class="wrap"><strong>OSO DRINKS</strong><br>Tragos &amp; combos de bebidas</div></footer>
+</body>
+</html>
