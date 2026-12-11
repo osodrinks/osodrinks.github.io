@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSO Drinks — Carta Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0b0b0d;
+      --bg-card: #151519;
+      --bg-card-hover: #1d1d23;
+      --border: #27272f;
+      --orange: #ff6b00;
+      --orange-hover: #ff852b;
+      --orange-soft: rgba(255, 107, 0, 0.14);
+      --text-main: #f5f5f7;
+      --text-muted: #a1a1aa;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.45;
+      padding-bottom: 100px;
+    }
+
+    /* HEADER */
+    header {
+      background: radial-gradient(circle at top, rgba(255, 107, 0, 0.22), transparent 65%), #0b0b0d;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 16px 22px;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      color: var(--orange);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 4.2rem);
+      letter-spacing: 2px;
+      line-height: 1;
+      color: #fff;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* NAV STICKY */
+    nav.cat-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    nav.cat-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-nav-inner {
+      display: inline-flex;
+      gap: 8px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cat-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover,
+    .cat-btn.active {
+      background: var(--orange);
+      color: #0b0b0d;
+      border-color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* CONTAINER */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    section.menu-section {
+      margin-top: 34px;
+      scroll-margin-top: 68px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 1.5px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 26px;
+      background: var(--orange);
+      border-radius: 4px;
+    }
+
+    .section-note {
+      background: var(--orange-soft);
+      color: var(--orange);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* GRID & CARDS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 107, 0, 0.55);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #111115;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      gap: 8px;
+    }
+
+    .img-placeholder span.bear {
+      font-size: 2.5rem;
+    }
+
+    .img-placeholder small {
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 11, 13, 0.85);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .add-btn {
+      background: var(--orange);
+      color: #0b0b0d;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--orange-hover);
+    }
+
+    .add-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* FLOATING CART BAR */
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 600px;
+      background: #18181d;
+      border: 1px solid var(--orange);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 90;
+    }
+
+    .cart-bar.visible {
+      display: flex;
+    }
+
+    .cart-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #fff;
+    }
+
+    .cart-info span {
+      font-size: 0.85rem;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-wsp {
+      background: #25D366;
+      color: #081c0f;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 440px;
+      padding: 20px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .option-group {
+      margin-bottom: 14px;
+    }
+
+    .option-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .option-group select {
+      width: 100%;
+      background: #0b0b0d;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b0b0d;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-badge">🐻 Tragos 1 Litro & Combos</div>
+    <h1>OSO <span>DRINKS</span></h1>
+    <p class="subtitle">Carta digital • Elegí tu trago o combo y pedilo directo por WhatsApp</p>
+  </header>
+
+  <nav class="cat-nav" id="catNav"></nav>
+
+  <main id="menuContainer"></main>
+
+  <!-- BARRA FLOTANTE DE PEDIDO -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+      <strong id="cartCount">0 productos</strong>
+      <span id="cartTotal">Total: $0</span>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-outline" onclick="openCartModal()">Ver pedido</button>
+      <button class="btn-wsp" onclick="sendWhatsApp()">Pedir por WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE OPCIONES (Sabores / Variantes) -->
+  <div class="modal-backdrop" id="optionsModal">
+    <div class="modal">
+      <h3 id="optModalTitle">Elegí tus opciones</h3>
+      <div id="optFields"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeOptionsModal()">Cancelar</button>
+        <button class="add-btn" onclick="confirmOptionItem()">Agregar al pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE DE PEDIDO -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <h3>Tu pedido en OSO Drinks</h3>
+      <div id="cartItemsList"></div>
+      <div style="margin-top:14px; font-weight:800; font-size:1.1rem; color:var(--orange); text-align:right;" id="modalTotal"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="clearCart()">Vaciar</button>
+        <button class="btn-outline" onclick="closeCartModal()">Cerrar</button>
+        <button class="btn-wsp" onclick="sendWhatsApp()">Enviar WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN DE WHATSAPP (PONÉ TU NÚMERO)
+    // Formato internacional sin + ni espacios. Ej: 5491112345678
+    // ==========================================
+    const WHATSAPP_NUMBER = "5491100000000";
+
+    // ==========================================
+    // DATOS COMPLETOS DEL MENÚ DE OSO DRINKS
+    // Las imágenes apuntan a la carpeta img/
+    // ==========================================
+    const MENU_DATA = [
+      {
+        id: "caipis",
+        title: "Caipis",
+        note: "Vaso de 1 Litro",
+        items: [
+          { name: "Caipiroska", desc: "Vodka, lima fresca machacada, azúcar y mucho hielo.", price: 8500, img: "img/caipiroska.jpg" },
+          { name: "Caipi de Maracuyá", desc: "Vodka, pulpa de maracuyá, lima y hielo.", price: 9000, img: "img/caipi-maracuya.jpg" },
+          { name: "Caipi de Frutos Rojos", desc: "Vodka, frutos rojos, lima y hielo.", price: 9000, img: "img/caipi-frutos-rojos.jpg" },
+          { name: "Caipifrut", desc: "Vodka, mix de frutas frescas, lima y hielo.", price: 9000, img: "img/caipifrut.jpg" }
+        ]
+      },
+      {
+        id: "daiquiris",
+        title: "Daiquiris",
+        note: "Vaso de 1 Litro • Con o sin crema",
+        items: [
+          {
+            name: "Daiquiri de Frutilla",
+            desc: "Pulpa de frutilla frozen con ron/vodka. A elección con o sin crema.",
+            price: 9000,
+            img: "img/daiquiri-frutilla.jpg",
+            options: [{ label: "Preparación", choices: ["Sin crema", "Con crema"] }]
+          },
+          {
+            name: "Daiquiri de Frutos Rojos",
+            desc: "Mix de frutos rojos frozen. A elección con o sin crema.",
+            price: 9000,
+            img: "img/daiquiri-frutos-rojos.jpg",
+            options: [{ label: "Preparación", choices: ["Sin crema", "Con crema"] }]
+          },
+          {
+            name: "Daiquiri de Durazno",
+            desc: "Pulpa de durazno frozen. A elección con o sin crema.",
+            price: 9000,
+            img: "img/daiquiri-durazno.jpg",
+            options: [{ label: "Preparación", choices: ["Sin crema", "Con crema"] }]
+          },
+          {
+            name: "Daiquiri de Maracuyá",
+            desc: "Pulpa de maracuyá frozen. A elección con o sin crema.",
+            price: 9000,
+            img: "img/daiquiri-maracuya.jpg",
+            options: [{ label: "Preparación", choices: ["Sin crema", "Con crema"] }]
+          }
+        ]
+      },
+      {
+        id: "especiales",
+        title: "Tragos Especiales",
+        note: "Vaso de 1 Litro • Dulces & Frozen",
+        items: [
+          { name: "Baileys Frozen", desc: "Licor Baileys batido frozen bien cremoso.", price: 11000, img: "img/baileys-frozen.jpg" },
+          { name: "Bomba Oreo", desc: "Trago dulce cremoso con galletitas Oreo trituradas.", price: 10000, img: "img/bomba-oreo.jpg" },
+          { name: "Bananita Dolca", desc: "Sabor clásico Bananita Dolca frozen con crema y chocolate.", price: 10000, img: "img/bananita-dolca.jpg" },
+          { name: "Serenito", desc: "Trago dulce cremoso estilo postrecito Serenito.", price: 10000, img: "img/serenito.jpg" },
+          { name: "Candy Splash", desc: "Trago frutal dulce con gomitas y golosinas.", price: 9500, img: "img/candy-splash.jpg" }
+        ]
+      },
+      {
+        id: "gin",
+        title: "Gin",
+        note: "Vaso de 1 Litro",
+        items: [
+          { name: "Gin Tonic Clásico", desc: "Gin, agua tónica, rodaja de limón/pepino y hielo.", price: 8500, img: "img/gin-tonic.jpg" },
+          { name: "Gin Frutos Rojos", desc: "Gin, tónica y frutos rojos.", price: 9000, img: "img/gin-frutos-rojos.jpg" },
+          { name: "Gin Paff", desc: "Gin macerado con caramelos Flynn Paff, tónica y hielo.", price: 9500, img: "img/gin-paff.jpg" }
+        ]
+      },
+      {
+        id: "mojitos",
+        title: "Mojitos",
+        note: "Vaso de 1 Litro",
+        items: [
+          { name: "Mojito Clásico", desc: "Ron, menta fresca, lima, azúcar, soda y hielo.", price: 8500, img: "img/mojito-comun.jpg" },
+          { name: "Mojito de Frutilla", desc: "Ron, frutillas, menta fresca, lima y hielo.", price: 9000, img: "img/mojito-frutilla.jpg" }
+        ]
+      },
+      {
+        id: "combos",
+        title: "Combos",
+        note: "Botellas + Energizantes / Latones",
+        items: [
+          {
+            name: "Federico de Alvear + 1 Speed XL",
+            desc: "Espumante Federico de Alvear + 1 lata Speed XL.",
+            price: 8500,
+            img: "img/combo-federico-speed.jpg"
+          },
+          {
+            name: "Federico de Alvear + 1 Monster",
+            desc: "Espumante Federico de Alvear + 1 Monster (negra o rosa a elección).",
+            price: 9000,
+            img: "img/combo-federico-monster.jpg",
+            options: [{ label: "Monster", choices: ["Monster Negra", "Monster Rosa"] }]
+          },
+          {
+            name: "Chandon + 1 Speed XL",
+            desc: "Espumante Chandon + 1 lata Speed XL.",
+            price: 23000,
+            img: "img/combo-chandon-speed.jpg"
+          },
+          {
+            name: "Chandon + 1 Monster",
+            desc: "Espumante Chandon + 1 Monster (negra o rosa a elección).",
+            price: 23500,
+            img: "img/combo-chandon-monster.jpg",
+            options: [{ label: "Monster", choices: ["Monster Negra", "Monster Rosa"] }]
+          },
+          {
+            name: "Fernet Branca 750 + 1 Coca 2.25 Lts",
+            desc: "Botella Fernet Branca 750 ml + Coca-Cola 2.25 L.",
+            price: 21000,
+            img: "img/combo-fernet-coca.jpg"
+          },
+          {
+            name: "Skyy + 2 Speed XL",
+            desc: "Vodka Skyy (Raspberry, Cosmic o Apricot) + 2 Speed XL.",
+            price: 17000,
+            img: "img/combo-skyy-speed.jpg",
+            options: [{ label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] }]
+          },
+          {
+            name: "Skyy + 2 Monster",
+            desc: "Vodka Skyy (Raspberry, Cosmic o Apricot) + 2 Monster (negra o rosa).",
+            price: 17500,
+            img: "img/combo-skyy-monster.jpg",
+            options: [
+              { label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] },
+              { label: "Monster", choices: ["Monster Negra", "Monster Rosa"] }
+            ]
+          },
+          {
+            name: "Skyy + 1 Baggio Multifruta",
+            desc: "Vodka Skyy (Raspberry, Cosmic o Apricot) + 1 Baggio Multifruta.",
+            price: 15000,
+            img: "img/combo-skyy-baggio.jpg",
+            options: [{ label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] }]
+          },
+          {
+            name: "Skyy + 2 Monster Rosa",
+            desc: "Vodka Skyy (Raspberry, Cosmic o Apricot) + 2 Monster Pipeline Punch Rosa.",
+            price: 17500,
+            img: "img/combo-skyy-monster-rosa.jpg",
+            options: [{ label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] }]
+          },
+          {
+            name: "Licor de Melón + 1 Speed XL",
+            desc: "Botella de Licor de Melón + 1 lata Speed XL.",
+            price: 11000,
+            img: "img/combo-melon-speed.jpg"
+          },
+          {
+            name: "Vino Distinto Frutos Rojos + Monster Rosa",
+            desc: "Vino Distinto Frutos Rojos Dulce Fresco + 1 Monster Rosa.",
+            price: 8000,
+            img: "img/combo-distinto-monster-rosa.jpg"
+          },
+          {
+            name: "Vino Distinto Frutos Rojos + Monster Strawberry",
+            desc: "Vino Distinto Frutos Rojos Dulce Fresco + 1 Monster Ultra Strawberry Dreams.",
+            price: 8000,
+            img: "img/combo-distinto-monster-strawberry.jpg"
+          },
+          {
+            name: "2 Latones Heineken (710 ml)",
+            desc: "Promo 2 latones de cerveza Heineken 710 cm³ bien fríos.",
+            price: 9500,
+            img: "img/combo-2-latones-heineken.jpg"
+          },
+          {
+            name: "2 Latones Brahma (710 ml)",
+            desc: "Promo 2 latones de cerveza Brahma Chopp 710 cm³ bien fríos.",
+            price: 7000,
+            img: "img/combo-2-latones-brahma.jpg"
+          }
+        ]
+      },
+      {
+        id: "vasos",
+        title: "Vasos (1 Litro)",
+        note: "Preparados al momento • Listos para tomar",
+        items: [
+          {
+            name: "Vaso de Fernet (1 L)",
+            desc: "Fernet Branca con Coca-Cola y hielo en vaso de 1 litro.",
+            price: 8000,
+            img: "img/vaso-fernet.jpg"
+          },
+          {
+            name: "Gancia Batido (1 L)",
+            desc: "Gancia batido con limón, Sprite y hielo en vaso de 1 litro.",
+            price: 8000,
+            img: "img/vaso-gancia.jpg"
+          },
+          {
+            name: "Vaso de Skyy con Speed (1 L)",
+            desc: "Skyy (Raspberry, Cosmic o Apricot) + Speed XL y hielo.",
+            price: 8000,
+            img: "img/vaso-skyy-speed.jpg",
+            options: [{ label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] }]
+          },
+          {
+            name: "Vaso de Skyy con Monster (1 L)",
+            desc: "Skyy (Raspberry, Cosmic o Apricot) + Monster negra o rosa.",
+            price: 8500,
+            img: "img/vaso-skyy-monster.jpg",
+            options: [
+              { label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] },
+              { label: "Monster", choices: ["Monster Negra", "Monster Rosa"] }
+            ]
+          },
+          {
+            name: "Vaso de Skyy con Baggio (1 L)",
+            desc: "Skyy (Raspberry, Cosmic o Apricot) + jugo Baggio y hielo.",
+            price: 8500,
+            img: "img/vaso-skyy-baggio.jpg",
+            options: [{ label: "Sabor Skyy", choices: ["Raspberry", "Cosmic", "Apricot"] }]
+          },
+          {
+            name: "Vaso de Licor de Melón con Speed (1 L)",
+            desc: "Licor de melón + Speed XL y hielo en vaso de 1 litro.",
+            price: 7500,
+            img: "img/vaso-melon-speed.jpg"
+          },
+          {
+            name: "Vaso de Federico de Alvear con Speed (1 L)",
+            desc: "Espumante Federico de Alvear + Speed XL y hielo.",
+            price: 7500,
+            img: "img/vaso-federico-speed.jpg"
+          },
+          {
+            name: "Vaso de Federico de Alvear con Monster (1 L)",
+            desc: "Espumante Federico de Alvear + Monster negra o rosa.",
+            price: 8000,
+            img: "img/vaso-federico-monster.jpg",
+            options: [{ label: "Monster", choices: ["Monster Negra", "Monster Rosa"] }]
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // RENDERIZADO DEL MENÚ
+    // ==========================================
+    const catNav = document.getElementById("catNav");
+    const menuContainer = document.getElementById("menuContainer");
+
+    function formatPrice(num) {
+      return "$" + num.toLocaleString("es-AR");
+    }
+
+    function renderMenu() {
+      const navInner = document.createElement("div");
+      navInner.className = "cat-nav-inner";
+
+      MENU_DATA.forEach((cat, idx) => {
+        // Botón navegación
+        const a = document.createElement("a");
+        a.href = `#${cat.id}`;
+        a.className = "cat-btn" + (idx === 0 ? " active" : "");
+        a.textContent = cat.title;
+        a.onclick = () => {
+          document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+          a.classList.add("active");
+        };
+        navInner.appendChild(a);
+
+        // Sección
+        const section = document.createElement("section");
+        section.className = "menu-section";
+        section.id = cat.id;
+
+        section.innerHTML = `
+          <div class="section-header">
+            <h2 class="section-title">${cat.title}</h2>
+            ${cat.note ? `<span class="section-note">${cat.note}</span>` : ""}
+          </div>
+          <div class="cards-grid"></div>
+        `;
+
+        const grid = section.querySelector(".cards-grid");
+
+        cat.items.forEach((item, itemIdx) => {
+          const card = document.createElement("article");
+          card.className = "card";
+
+          const hasOptions = item.options && item.options.length > 0;
+
+          card.innerHTML = `
+            <div class="card-img-wrap">
+              <img src="${item.img}" alt="${item.name}" loading="lazy"
+                   onerror="this.parentElement.innerHTML='<div class=\\'img-placeholder\\'><span class=\\'bear\\'>🐻🍹</span><small>OSO Drinks</small><span>${item.name}</span></div>'">
+              ${hasOptions ? `<span class="card-badge">A elección</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${item.name}</h3>
+                <p class="card-desc">${item.desc}</p>
+              </div>
+              <div class="card-footer">
+                <span class="price">${formatPrice(item.price)}</span>
+                <button class="add-btn" onclick="handleAdd(${idx}, ${itemIdx})">+ Agregar</button>
+              </div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        menuContainer.appendChild(section);
+      });
+
+      catNav.appendChild(navInner);
+    }
+
+    // ==========================================
+    // CARRITO Y SELECTOR DE VARIANTES
+    // ==========================================
+    let cart = [];
+    let pendingItem = null;
+
+    function handleAdd(catIdx, itemIdx) {
+      const item = MENU_DATA[catIdx].items[itemIdx];
+      if (item.options && item.options.length > 0) {
+        pendingItem = item;
+        document.getElementById("optModalTitle").textContent = item.name;
+        const fields = document.getElementById("optFields");
+        fields.innerHTML = "";
+
+        item.options.forEach((opt, i) => {
+          const group = document.createElement("div");
+          group.className = "option-group";
+          group.innerHTML = `
+            <label>${opt.label}</label>
+            <select id="optSelect_${i}">
+              ${opt.choices.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>
+          `;
+          fields.appendChild(group);
+        });
+
+        document.getElementById("optionsModal").classList.add("open");
+      } else {
+        addToCart(item.name, item.price);
+      }
+    }
+
+    function confirmOptionItem() {
+      if (!pendingItem) return;
+      const chosen = pendingItem.options.map((_, i) => document.getElementById(`optSelect_${i}`).value);
+      const fullName = `${pendingItem.name} (${chosen.join(" • ")})`;
+      addToCart(fullName, pendingItem.price);
+      closeOptionsModal();
+    }
+
+    function closeOptionsModal() {
+      document.getElementById("optionsModal").classList.remove("open");
+      pendingItem = null;
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      closeCartModal();
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById("cartBar");
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalPrice = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+
+      if (totalQty > 0) {
+        bar.classList.add("visible");
+        document.getElementById("cartCount").textContent = `${totalQty} ${totalQty === 1 ? "producto" : "productos"}`;
+        document.getElementById("cartTotal").textContent = `Total: ${formatPrice(totalPrice)}`;
+      } else {
+        bar.classList.remove("visible");
+      }
+    }
+
+    function openCartModal() {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function closeCartModal() {
+      document.getElementById("cartModal").classList.remove("open");
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      list.innerHTML = "";
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color:var(--text-muted); padding:12px 0;">Todavía no agregaste productos.</p>`;
+        document.getElementById("modalTotal").textContent = "";
+        return;
+      }
+
+      cart.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "cart-item-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:0.92rem;">${item.name}</div>
+            <div style="color:var(--orange); font-size:0.85rem; font-weight:700;">${formatPrice(item.price * item.qty)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      document.getElementById("modalTotal").textContent = `Total: ${formatPrice(total)}`;
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) return;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} — ${formatPrice(i.price * i.qty)}`);
+      const total = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const msg = `Hola *OSO Drinks*! 🐻🍹 Quiero hacer el siguiente pedido:\n\n${lines.join("\n")}\n\n*Total: ${formatPrice(total)}*`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
